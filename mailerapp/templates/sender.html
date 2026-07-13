@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=\, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+        
+        body {
+          font-family: 'Poppins', sans-serif;
+          background: #111;
+          color: #fff;
+          height: 100vh;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+        form {
+          background: #444;
+          padding: 20px;
+          border-radius: 10px;
+          box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+          transition: all 0.5s;
+        }
+
+        label {
+          display: block;
+          margin-bottom: 10px;
+        }
+
+        input {
+          width: 100%;
+          padding: 10px;
+          border-radius: 5px;
+          border: none;
+          margin-bottom: 20px;
+        }
+
+        button {
+          padding: 10px 20px;
+          color: #fff;
+          background: #007bff;
+          border: none;
+          border-radius: 5px;
+          cursor: pointer;
+        }
+
+        button:hover {
+          background: #0056b3
+        }
+        h1 {
+            text-align: center;
+        }
+        form:hover{
+          transform: scale(1.5);
+          
+        }
+      
+    </style>
+</head>
+<body>
+    
+    {% if message %}
+        {%for message in messages%}
+            <p>{{message}}</p>
+        {%endfor%}
+    {% endif %}
+   
+    <form method="post">
+        <h1>REGISTRATION FORM </h1>
+        {% csrf_token %} 
+        <label>Username:</label>
+        <input type="text" name="username" placeholder="enter username" required><br>
+        <label for="">Email:</label>
+        <input type="email" name="email" placeholder="enter email" required><br>
+        <label for="">Password:</label>
+        <input type="password" name="Password" placeholder="enter password" required><br>
+        <button type="submit">Submit</button><br>
+    </form>
+</body>
+</html> 
